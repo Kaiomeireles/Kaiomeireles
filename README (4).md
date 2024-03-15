@@ -1,89 +1,76 @@
-# Projeto ThanksHealth - Facilitando Registros Médicos
+# Monitoramento Ambiental com Node-RED e Arduino
 
-Bem-vindo ao ThanksHealth, um projeto voltado para simplificar o registro de informações médicas por meio de uma solução interativa baseada em Arduino e um display LCD 16x2.
+Este é um projeto de monitoramento ambiental utilizando um microcontrolador Arduino, sensores de temperatura e umidade DHT11, um sensor de luminosidade (LDR) e um sensor ultrassônico para medir a distância.
 
-![Imagem do Projeto](https://github.com/Kaiomeireles/Kaiomeireles/blob/main/Copy%20of%20running%20text%20LCD%2016X2.png)
+## Hardware Necessário
 
-## Problema de Saúde Abordado
+- Arduino Uno ou compatível
+- Sensor de temperatura e umidade DHT11
+- Sensor de luminosidade (LDR)
+- Sensor ultrassônico (HC-SR04)
+- Jumpers e cabos para conexões
 
-Este projeto aborda a necessidade de uma solução prática para o registro de informações médicas, permitindo aos usuários acompanhar consultas médicas, resultados de exames de sangue e dados pessoais de forma eficiente.
+## Instalação de Bibliotecas
 
-## Visão Geral da Solução
+Este projeto faz uso das seguintes bibliotecas:
 
-A solução proposta consiste em um sistema embarcado utilizando Arduino, um display LCD 16x2 e um potenciômetro. O display exibe mensagens relevantes com base na leitura do potenciômetro, oferecendo uma representação fácil de entender das informações médicas.
+- ArduinoJson: Para serialização de dados em formato JSON. Pode ser instalada através do Library Manager do Arduino IDE.
+- DHT: Biblioteca para o sensor de temperatura e umidade DHT11.
 
-## Configuração e Execução
+Certifique-se de instalar essas bibliotecas antes de compilar o código.
 
-**Configuração:**
-1. Conecte o Arduino ao computador.
-2. Conecte os fios do display LCD aos pinos correspondentes no Arduino, conforme as instruções no código.
-3. Conecte o potenciômetro ao pino analógico A0 do Arduino.
+## Conexões de Hardware
 
-**Execução:**
-1. Carregue o código fornecido no Arduino IDE.
-2. Certifique-se de que a biblioteca LiquidCrystal esteja instalada.
-3. Faça o upload do código para o Arduino.
-4. Gire o potenciômetro para alternar entre diferentes mensagens exibidas no display.
+### Pinagem:
 
-## Tema ThanksHealth
+- **LDR**: Conecte o terminal do LDR ao pino analógico A3 do Arduino.
+- **DHT11**: Conecte o pino de dados do sensor ao pino digital 7 do Arduino.
+- **Sensor Ultrassônico HC-SR04**: Conecte o pino TRIGGER do sensor ao pino digital 9 e o pino ECHO ao pino digital 8 do Arduino.
 
-O ThanksHealth é uma iniciativa para promover a facilidade no registro de informações médicas, contribuindo para uma gestão mais eficaz da saúde pessoal.
+## Funcionamento do Código
 
-## Simulação no Tinkercad
-
-Explore uma simulação interativa do projeto no Tinkercad: [ThanksHealth Simulation](https://www.tinkercad.com/things/8f2Xh3Atk8s-copy-of-running-text-lcd-16x2/editel?tenant=circuits)
-
-## Video Explicativo
-
-esse é o video Explicativo do projeto ThanksHealth: [ThanksHealth Video Explicativo](https://www.youtube.com/watch?v=Wrfz7HOrob8&ab_channel=KaioMeireles)
-
-##Codigo Fonte
-
-#include <LiquidCrystal.h>
-
-LiquidCrystal lcd(12, 11, 5, 4, 3, 2);
-int potPin = A0; 
-
-void setup() {
-    lcd.begin(16, 2);
-}
-
-void loop() {
-    int potValue = analogRead(potPin);
-    
-    lcd.setCursor(0, 0);
-    lcd.print("CONSULTAS");
-
-    lcd.setCursor(0, 1);
-    lcd.print("24/12/2023");
+Para uma descrição detalhada do funcionamento do código e como ele interage com o Node-RED, veja [aqui](https://github.com/Kaiomeireles/Kaiomeireles/blob/main/ArduinoJSON).
 
 
-    if (potValue < 341) {
-        lcd.clear();
-        lcd.setCursor(0, 0);
-        lcd.print("CONSULTAS");
-        lcd.setCursor(0, 1);
-        lcd.print("24/01/12");
-    } else if (potValue >= 341 && potValue < 682) {
-        lcd.clear();
-        lcd.setCursor(0, 0);
-        lcd.print("EXAME DE SANGUE");
-        lcd.setCursor(0, 1);
-        lcd.print("TIPO A-");
-    } else {
-        lcd.clear();
-        lcd.setCursor(0, 0);
-        lcd.print("KAIO MEIRELES");
-        lcd.setCursor(0, 1);
-        lcd.print("MASCULINO");
-    }
+### Funções Principais:
 
-    delay(4000);
-}
+- `readLDR()`: Função para ler o valor do sensor de luminosidade (LDR) e retornar o valor lido.
+- `readUltrasonicDistance(int triggerPin, int echoPin)`: Função para medir a distância usando o sensor ultrassônico e retornar o valor da distância em centímetros.
+- `readDHT()`: Função para ler os valores de temperatura e umidade do sensor DHT11, além de ler o valor do LDR e medir a distância usando o sensor ultrassônico. Os valores lidos são então serializados em formato JSON e enviados pela porta serial.
 
+### Loop Principal:
 
-## Contribuições
+No loop principal, a função `readDHT()` é chamada a cada 3 segundos para atualizar os dados e enviá-los pela porta serial.
 
-Contribuições são bem-vindas! Sinta-se à vontade para melhorar este código e ajudar a aprimorar a experiência do usuário no registro de informações médicas.
+## Como Usar com Node-RED
 
-Agradecemos por escolher o ThanksHealth para facilitar seus registros médicos!
+1. Instale o Node-RED em seu sistema, se ainda não estiver instalado.
+2. Instale as seguintes bibliotecas do Node-RED:
+   - `node-red-dashboard`: Para criar o dashboard.
+   - `node-red-node-serialport`: Para comunicação serial com o Arduino.
+3. Configure o Node-RED para receber dados do Arduino via porta serial.
+4. Crie um dashboard no Node-RED com três gráficos separados para distância, temperatura e luminosidade.
+
+## Imagens
+
+1. Imagem do Arduino:
+   ![Arduino](https://github.com/Kaiomeireles/Kaiomeireles/blob/main/WhatsApp%20Image%202024-03-14%20at%2010.25.06%20PM.jpeg)
+
+2. Imagem do Node-RED:
+   ![Node-RED](https://github.com/Kaiomeireles/Kaiomeireles/blob/main/WhatsApp%20Image%202024-03-14%20at%2010.33.56%20PM.jpeg)
+
+3. Imagem do Dashboard:
+   ![Dashboard](https://github.com/Kaiomeireles/Kaiomeireles/blob/main/WhatsApp%20Image%202024-03-14%20at%2010.33.31%20PM.jpeg)
+
+## Notas
+
+- Certifique-se de ter os sensores devidamente alimentados e conectados corretamente para um funcionamento adequado.
+- Ajuste os valores de calibração conforme necessário para atender às suas condições ambientais específicas.
+- No Node-RED, crie um dashboard com três gráficos separados para mostrar os dados de distância, temperatura e luminosidade.
+
+## Contribuidores
+- Kaio Vinicius Meireles Alves RM553282
+- Lucas Alves de Souza RM553956
+- Lucas de Freitas Pagung RM553242
+- Guilherme Fernandes de Freitas RM554323
+- João Pedro Chizzolini de Freitas RM553172
