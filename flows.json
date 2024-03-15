@@ -1,0 +1,286 @@
+[
+    {
+        "id": "22bf3abd08f7766b",
+        "type": "tab",
+        "label": "Fluxo 1",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "ffe2d11c4f1b0935",
+        "type": "serial in",
+        "z": "22bf3abd08f7766b",
+        "name": "",
+        "serial": "8c44f5897eae7630",
+        "x": 290,
+        "y": 480,
+        "wires": [
+            [
+                "21ffdaa3db301609"
+            ]
+        ]
+    },
+    {
+        "id": "21ffdaa3db301609",
+        "type": "json",
+        "z": "22bf3abd08f7766b",
+        "name": "",
+        "property": "payload",
+        "action": "",
+        "pretty": false,
+        "x": 430,
+        "y": 480,
+        "wires": [
+            [
+                "81ade806a2a038cc",
+                "d1571d53e2068d68",
+                "df3687c12e09d0d1",
+                "cfd7030de2ec0850"
+            ]
+        ]
+    },
+    {
+        "id": "81ade806a2a038cc",
+        "type": "debug",
+        "z": "22bf3abd08f7766b",
+        "name": "debug 1",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 600,
+        "y": 480,
+        "wires": []
+    },
+    {
+        "id": "d1571d53e2068d68",
+        "type": "change",
+        "z": "22bf3abd08f7766b",
+        "name": "",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "payload.distance_cm",
+                "tot": "msg"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 330,
+        "y": 600,
+        "wires": [
+            [
+                "d3567b8e04236bda"
+            ]
+        ]
+    },
+    {
+        "id": "df3687c12e09d0d1",
+        "type": "change",
+        "z": "22bf3abd08f7766b",
+        "name": "",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "payload.temperatura",
+                "tot": "msg"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 330,
+        "y": 640,
+        "wires": [
+            [
+                "d70291520651d0b3"
+            ]
+        ]
+    },
+    {
+        "id": "cfd7030de2ec0850",
+        "type": "change",
+        "z": "22bf3abd08f7766b",
+        "name": "",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "payload.luminosidade",
+                "tot": "msg"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 330,
+        "y": 680,
+        "wires": [
+            [
+                "2eafd379cd967caa"
+            ]
+        ]
+    },
+    {
+        "id": "d3567b8e04236bda",
+        "type": "ui_gauge",
+        "z": "22bf3abd08f7766b",
+        "name": "",
+        "group": "3ad998228de1cd06",
+        "order": 0,
+        "width": 0,
+        "height": 0,
+        "gtype": "gage",
+        "title": "gauge",
+        "label": "units",
+        "format": "{{value}}",
+        "min": 0,
+        "max": "500",
+        "colors": [
+            "#00b500",
+            "#e6e600",
+            "#ca3838"
+        ],
+        "seg1": "",
+        "seg2": "",
+        "diff": false,
+        "className": "",
+        "x": 550,
+        "y": 600,
+        "wires": []
+    },
+    {
+        "id": "d70291520651d0b3",
+        "type": "ui_gauge",
+        "z": "22bf3abd08f7766b",
+        "name": "",
+        "group": "063e1c8cc4dc5110",
+        "order": 0,
+        "width": 0,
+        "height": 0,
+        "gtype": "gage",
+        "title": "gauge",
+        "label": "units",
+        "format": "{{value}}",
+        "min": 0,
+        "max": "500",
+        "colors": [
+            "#00b500",
+            "#e6e600",
+            "#ca3838"
+        ],
+        "seg1": "",
+        "seg2": "",
+        "diff": false,
+        "className": "",
+        "x": 550,
+        "y": 640,
+        "wires": []
+    },
+    {
+        "id": "2eafd379cd967caa",
+        "type": "ui_gauge",
+        "z": "22bf3abd08f7766b",
+        "name": "",
+        "group": "b1247e87c5c3ade0",
+        "order": 0,
+        "width": 0,
+        "height": 0,
+        "gtype": "gage",
+        "title": "gauge",
+        "label": "units",
+        "format": "{{value}}",
+        "min": 0,
+        "max": "500",
+        "colors": [
+            "#00b500",
+            "#e6e600",
+            "#ca3838"
+        ],
+        "seg1": "",
+        "seg2": "",
+        "diff": false,
+        "className": "",
+        "x": 550,
+        "y": 680,
+        "wires": []
+    },
+    {
+        "id": "8c44f5897eae7630",
+        "type": "serial-port",
+        "name": "",
+        "serialport": "COM7",
+        "serialbaud": "9600",
+        "databits": "8",
+        "parity": "none",
+        "stopbits": "1",
+        "waitfor": "",
+        "dtr": "none",
+        "rts": "none",
+        "cts": "none",
+        "dsr": "none",
+        "newline": "\\n",
+        "bin": "false",
+        "out": "char",
+        "addchar": "",
+        "responsetimeout": "10000"
+    },
+    {
+        "id": "3ad998228de1cd06",
+        "type": "ui_group",
+        "name": "Distancia",
+        "tab": "e42bc320196032b8",
+        "order": 1,
+        "disp": true,
+        "width": "6",
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "063e1c8cc4dc5110",
+        "type": "ui_group",
+        "name": "temperatura",
+        "tab": "e42bc320196032b8",
+        "order": 2,
+        "disp": true,
+        "width": "6",
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "b1247e87c5c3ade0",
+        "type": "ui_group",
+        "name": "luminosidade",
+        "tab": "e42bc320196032b8",
+        "order": 3,
+        "disp": true,
+        "width": "6",
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "e42bc320196032b8",
+        "type": "ui_tab",
+        "name": "Home",
+        "icon": "dashboard",
+        "disabled": false,
+        "hidden": false
+    }
+]
