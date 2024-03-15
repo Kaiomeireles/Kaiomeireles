@@ -1,0 +1,58 @@
+const int LDR_PIN = A3; 
+#include <ArduinoJson.h> 
+#include "DHT.h"
+
+#define DHTPIN  7  
+#define DHTTYPE DHT11
+DHT dht(DHTPIN, DHTTYPE); 
+
+int cm = 0;
+int triggerPin = 9; // Alterado para o pino 8
+int echoPin = 8; // Alterado para o pino 9
+
+void setup() {
+  Serial.begin(9600); 
+  pinMode(LDR_PIN, INPUT); 
+  dht.begin();
+}
+
+int readLDR() {
+  int ldrValue = analogRead(LDR_PIN); 
+  return ldrValue;
+}
+
+long readUltrasonicDistance(int triggerPin, int echoPin)
+{
+  pinMode(triggerPin, OUTPUT);  
+  digitalWrite(triggerPin, LOW);
+  delayMicroseconds(2);
+ 
+  digitalWrite(triggerPin, HIGH);
+  delayMicroseconds(10);
+  digitalWrite(triggerPin, LOW);  
+  pinMode(echoPin, INPUT);
+  
+  return pulseIn(echoPin, HIGH);
+}
+
+void readDHT()
+{  
+  cm = 0.01723 * readUltrasonicDistance(triggerPin, echoPin);
+  float temp = dht.readTemperature(DHTPIN);
+  float umi = dht.readHumidity(DHTPIN);
+  int ldrValue = readLDR(); 
+
+  StaticJsonDocument<50> doc;
+  doc["distance_cm"] = cm; 
+  doc["temperatura"] = temp; 
+  doc["umidade"] = umi; 
+  doc["luminosidade"] = ldrValue; 
+
+  serializeJson(doc, Serial);
+  Serial.println(); 
+}
+
+void loop() {
+  readDHT();
+  delay(3000); 
+}
