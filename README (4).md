@@ -29,7 +29,7 @@ Certifique-se de instalar essas bibliotecas antes de compilar o código.
 
 ## Funcionamento do Código
 
-Para uma descrição detalhada do funcionamento do código e como ele interage com o Node-RED, veja [aqui](https://github.com/Kaiomeireles/Kaiomeireles/blob/main/ArduinoJSON).
+Para uma descrição detalhada do funcionamento do código e como ele interage com o Arduino, veja [aqui](https://github.com/Kaiomeireles/Kaiomeireles/blob/main/ArduinoJSON).
 
 
 ### Funções Principais:
@@ -50,7 +50,7 @@ No loop principal, a função `readDHT()` é chamada a cada 3 segundos para atua
    - `node-red-node-serialport`: Para comunicação serial com o Arduino.
 3. Configure o Node-RED para receber dados do Arduino via porta serial.
 4. Crie um dashboard no Node-RED com três gráficos separados para distância, temperatura e luminosidade.
-
+5. Para uma descrição detalhada do funcionamento do código e como ele interage com o Node-RED, veja [aqui](https://github.com/Kaiomeireles/Kaiomeireles/blob/main/flows.json).
 ## Imagens
 
 1. Imagem do Arduino:
