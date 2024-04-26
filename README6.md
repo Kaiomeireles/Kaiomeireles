@@ -45,7 +45,52 @@ Este é um exemplo de código Arduino que realiza medição de distância usando
 
 ![MQTT](https://github.com/Kaiomeireles/Kaiomeireles/blob/main/MQTT%20Websocket%20Client%20-%20Google%20Chrome%204_25_2024%2010_50_25%20PM.png)
 ![Node-Red](https://github.com/Kaiomeireles/Kaiomeireles/blob/main/MQTT%20Websocket%20Client%20-%20Google%20Chrome%204_25_2024%2010_50_30%20PM.png)
-![Node-Red](https://github.com/Kaiomeireles/Kaiomeireles/blob/main/MQTT%20Websocket%20Client%20-%20Google%20Chrome%204_25_2024%2010_50_30%20PM.png))
+
+
+##Codigo
+#include <ArduinoJson.h> // Inclua a biblioteca ArduinoJson
+
+int cm = 0;
+int triggerPin = 10;
+int echoPin = 8;
+int ldrPin = A0; // Defina o pino para o sensor LDR
+
+long readUltrasonicDistance(int triggerPin, int echoPin)
+{
+  pinMode(triggerPin, OUTPUT);  
+  digitalWrite(triggerPin, LOW);
+  delayMicroseconds(2);
+ 
+  digitalWrite(triggerPin, HIGH);
+  delayMicroseconds(10);
+  digitalWrite(triggerPin, LOW);  
+  pinMode(echoPin, INPUT);
+  
+  return pulseIn(echoPin, HIGH);
+}
+
+void setup()
+{
+  Serial.begin(9600);
+}
+
+void loop()
+{  
+  cm = 0.01723 * readUltrasonicDistance(triggerPin, echoPin);
+  int ldrValue = analogRead(ldrPin); // Leitura do sensor LDR
+
+  // Criar um objeto JSON
+  StaticJsonDocument<200> doc;
+  doc["distance_cm"] = cm; // Adicionar a variável cm ao JSON
+  doc["ldr"] = ldrValue; // Adicionar a leitura do LDR ao JSON
+
+  // Serializar o objeto JSON para enviar pela porta serial
+  serializeJson(doc, Serial);
+  Serial.println(); // Adicionar uma quebra de linha para separar os dados
+
+  delay(4000); 
+}
+
 
 ## Contribuições
 
