@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:064e3b,100:10b981&height=200&section=header&text=Kaio%20Meireles&fontSize=56&fontColor=ffffff&fontAlignY=36&desc=Desenvolvedor%20Web%20%26%20Mobile&descSize=20&descAlignY=58" width="100%" alt="Kaio Meireles · Desenvolvedor Web & Mobile" />
+<img src="./assets/header.svg" width="100%" alt="Kaio Meireles · Desenvolvedor Web & Mobile" />
 
 <a href="https://github.com/Kaiomeireles">
   <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=20&duration=3000&pause=900&color=10B981&center=true&vCenter=true&width=560&lines=Sites+em+WordPress+e+Elementor+sob+medida;Apps+nativos+em+Swift+e+Kotlin;Interfaces+em+React+e+React+Native;Sempre+aprendendo+algo+novo" alt="Sites em WordPress e Elementor, apps nativos em Swift e Kotlin, interfaces em React" />
@@ -46,11 +46,8 @@ Sou desenvolvedor web e mobile em São Paulo. Gosto de transformar ideias em pro
 
 <div align="center">
 
-<img height="165" src="https://github-readme-stats.vercel.app/api?username=Kaiomeireles&show_icons=true&hide_border=true&bg_color=0d1117&title_color=10b981&icon_color=10b981&text_color=c9d1d9&locale=pt-br" alt="Estatísticas do GitHub de Kaio" />
-<img height="165" src="https://github-readme-stats.vercel.app/api/top-langs/?username=Kaiomeireles&layout=compact&hide_border=true&bg_color=0d1117&title_color=10b981&text_color=c9d1d9&locale=pt-br" alt="Linguagens mais usadas" />
-
 <img src="https://streak-stats.demolab.com?user=Kaiomeireles&hide_border=true&background=0d1117&ring=10b981&fire=10b981&currStreakLabel=10b981&sideLabels=c9d1d9&currStreakNum=ffffff&sideNums=ffffff&dates=8b949e&locale=pt_BR" alt="Sequência de contribuições" />
 
 </div>
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:10b981,100:064e3b&height=110&section=footer" width="100%" alt="" />
+<img src="./assets/footer.svg" width="100%" alt="" />
